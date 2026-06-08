@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+.astro/
+.vercel/
+
+# Logs
+*-debug.log*
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Lockfiles for runtimes not used here (keep if desired)

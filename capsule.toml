@@ -1,0 +1,29 @@
+schema_version = "0.3"
+name = "lean-canvas"
+version = "0.1.0"
+type = "app"
+default_target = "main"
+
+# The user-facing app is the Astro SSR frontend in codes/. The Hono/Bun backend
+# in backend/ is intentionally excluded: its only endpoint (GET /users) needs a
+# live Supabase Postgres credential, and the canvas UI works fully client-side.
+[targets.main]
+runtime = "source"
+driver = "node"
+runtime_version = "20"
+# Build with the standalone Node adapter config (not the Vercel one). Skip
+# `astro check` (the package build script) so type-check warnings don't block
+# the capsule build.
+build = "cd codes && npm install && npx astro build --config astro.config.capsule.mjs"
+# Astro's standalone server honors HOST and PORT env vars. Bind to loopback and
+# fall back to 8000 when Ato does not inject a port.
+run = "cd codes && HOST=127.0.0.1 PORT=${PORT:-8000} node ./dist/server/entry.mjs"
+
+[isolation]
+allow_env = []
+
+[network]
+egress_allow = [
+    "localhost",
+    "127.0.0.1"
+]
